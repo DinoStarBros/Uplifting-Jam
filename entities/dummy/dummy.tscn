@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://c550uj2jof6xt"]
+[gd_scene format=3 uid="uid://c550uj2jof6xt"]
 
 [ext_resource type="Script" uid="uid://q3ffus1x8g4x" path="res://entities/dummy/dummy.gd" id="1_nih5e"]
 [ext_resource type="Texture2D" uid="uid://bytf2opdnr8js" path="res://icon.svg" id="2_vlfdi"]
@@ -105,12 +105,12 @@ size = Vector2(130, 128)
 [sub_resource type="CircleShape2D" id="CircleShape2D_wfdha"]
 radius = 43.1856
 
-[node name="dummy" type="CharacterBody2D"]
+[node name="dummy" type="CharacterBody2D" unique_id=767646519]
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("1_nih5e")
 
-[node name="hurtbox_component" parent="." node_paths=PackedStringArray("health_component", "ouchnim", "deathnim") instance=ExtResource("3_1mvqt")]
+[node name="hurtbox_component" parent="." unique_id=1099996007 node_paths=PackedStringArray("health_component", "ouchnim", "deathnim") instance=ExtResource("3_1mvqt")]
 z_index = 2
 collision_layer = 2
 collision_mask = 2
@@ -120,33 +120,29 @@ ouchnim = NodePath("ouch")
 deathnim = NodePath("death")
 spawn_hitspark = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox_component"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox_component" unique_id=1285321468]
 visible = false
 shape = SubResource("RectangleShape2D_uo211")
 
-[node name="ouch" type="AnimationPlayer" parent="hurtbox_component"]
-libraries = {
-&"": SubResource("AnimationLibrary_cshfw")
-}
+[node name="ouch" type="AnimationPlayer" parent="hurtbox_component" unique_id=533069391]
+libraries/ = SubResource("AnimationLibrary_cshfw")
 
-[node name="death" type="AnimationPlayer" parent="hurtbox_component"]
-libraries = {
-&"": SubResource("AnimationLibrary_j521q")
-}
+[node name="death" type="AnimationPlayer" parent="hurtbox_component" unique_id=529014330]
+libraries/ = SubResource("AnimationLibrary_j521q")
 
-[node name="health_component" parent="." instance=ExtResource("3_uo211")]
+[node name="health_component" parent="." unique_id=1573029491 instance=ExtResource("3_uo211")]
 max_hp = 1000.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419054414]
 shape = SubResource("RectangleShape2D_1mvqt")
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1943625007]
 texture = ExtResource("2_vlfdi")
 
-[node name="HitboxComponent" parent="." instance=ExtResource("5_cshfw")]
+[node name="HitboxComponent" parent="." unique_id=360191259 instance=ExtResource("5_cshfw")]
 unique_name_in_owner = true
 collision_layer = 4
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=2102476224]
 shape = SubResource("CircleShape2D_wfdha")
